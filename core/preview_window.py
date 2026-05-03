@@ -101,8 +101,23 @@ class PreviewWindow:
                 smooth_shading=True
             )
         else:
-            # 检查网格是否有纹理坐标
-            if mesh.active_t_coords is not None:
+            # 安全检查网格是否有纹理坐标
+            # 使用 has_array 检查，而不是直接访问 active_t_coords
+            has_tcoords = False
+            try:
+                # 方法1: 检查 point_data 中是否有 TCoords
+                if hasattr(mesh, 'point_data') and mesh.point_data.has_array('TCoords'):
+                    has_tcoords = True
+                # 方法2: 尝试访问 active_t_coords_name
+                elif hasattr(mesh, 'active_t_coords_name'):
+                    active_name = mesh.active_t_coords_name
+                    if active_name is not None:
+                        has_tcoords = True
+            except:
+                # 如果任何检查失败，假设没有纹理坐标
+                has_tcoords = False
+                
+            if has_tcoords:
                 self.plotter.add_mesh(
                     mesh,
                     show_edges=False,

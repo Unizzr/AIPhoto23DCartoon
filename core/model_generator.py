@@ -336,8 +336,12 @@ class ModelGenerator:
         tcoords[:, 0] = (points[:, 0] - min_x) / (max_x - min_x) if max_x != min_x else 0.5
         tcoords[:, 1] = (points[:, 1] - min_y) / (max_y - min_y) if max_y != min_y else 0.5
         
-        # 应用纹理坐标
-        mesh.active_t_coords = tcoords
+        # 应用纹理坐标 (PyVista规范方式)
+        # 使用 point_data 设置纹理坐标，然后激活
+        mesh.point_data['TCoords'] = tcoords
+        # 设置为活动纹理坐标
+        if hasattr(mesh, 'active_t_coords_name'):
+            mesh.active_t_coords_name = 'TCoords'
         
         return mesh
         
@@ -420,7 +424,11 @@ class ModelGenerator:
         tcoords = np.zeros((len(points), 2))
         tcoords[:, 0] = (points[:, 0] + size/2) / size
         tcoords[:, 1] = (points[:, 1] + size/2) / size
-        plane.active_t_coords = tcoords
+        
+        # 应用纹理坐标 (PyVista规范方式)
+        plane.point_data['TCoords'] = tcoords
+        if hasattr(plane, 'active_t_coords_name'):
+            plane.active_t_coords_name = 'TCoords'
         
         return plane
         
