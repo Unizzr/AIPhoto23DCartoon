@@ -159,46 +159,56 @@ class Cartoon3DApp:
         self.size_var = tk.DoubleVar(value=self.config.get('model.size', 1.0))
         ttk.Scale(param_frame, from_=0.5, to=2.0, variable=self.size_var, orient=tk.HORIZONTAL).grid(row=2, column=1, sticky=(tk.W, tk.E), pady=2)
         
+        # 厚度（新增）
+        ttk.Label(param_frame, text="模型厚度:").grid(row=3, column=0, sticky=tk.W, pady=2)
+        self.thickness_var = tk.DoubleVar(value=self.config.get('model.thickness', 0.12))
+        ttk.Scale(param_frame, from_=0.02, to=0.3, variable=self.thickness_var, orient=tk.HORIZONTAL).grid(row=3, column=1, sticky=(tk.W, tk.E), pady=2)
+        
+        # 圆角边缘（新增）
+        ttk.Label(param_frame, text="圆角边缘:").grid(row=4, column=0, sticky=tk.W, pady=2)
+        self.edge_rounded_var = tk.BooleanVar(value=self.config.get('model.edge_rounded', True))
+        ttk.Checkbutton(param_frame, text="启用圆角", variable=self.edge_rounded_var).grid(row=4, column=1, sticky=tk.W, pady=2)
+        
         # 分隔线
-        ttk.Separator(param_frame, orient='horizontal').grid(row=3, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=10)
+        ttk.Separator(param_frame, orient='horizontal').grid(row=5, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=10)
         
         # 配色参数
-        ttk.Label(param_frame, text="配色参数", font=('Arial', 10, 'bold')).grid(row=4, column=0, columnspan=2, sticky=tk.W, pady=5)
+        ttk.Label(param_frame, text="配色参数", font=('Arial', 10, 'bold')).grid(row=6, column=0, columnspan=2, sticky=tk.W, pady=5)
         
         # 颜色风格
-        ttk.Label(param_frame, text="颜色风格:").grid(row=5, column=0, sticky=tk.W, pady=2)
+        ttk.Label(param_frame, text="颜色风格:").grid(row=7, column=0, sticky=tk.W, pady=2)
         self.color_style_var = tk.StringVar(value=self.config.get('cartoon.color_style', 'vibrant'))
         color_combo = ttk.Combobox(param_frame, textvariable=self.color_style_var, values=['vibrant', 'pastel', 'warm', 'cool', 'monochrome'], state='readonly')
-        color_combo.grid(row=5, column=1, sticky=(tk.W, tk.E), pady=2)
+        color_combo.grid(row=7, column=1, sticky=(tk.W, tk.E), pady=2)
         
         # 饱和度
-        ttk.Label(param_frame, text="饱和度:").grid(row=6, column=0, sticky=tk.W, pady=2)
+        ttk.Label(param_frame, text="饱和度:").grid(row=8, column=0, sticky=tk.W, pady=2)
         self.saturation_var = tk.DoubleVar(value=self.config.get('cartoon.saturation', 1.0))
-        ttk.Scale(param_frame, from_=0.0, to=2.0, variable=self.saturation_var, orient=tk.HORIZONTAL).grid(row=6, column=1, sticky=(tk.W, tk.E), pady=2)
+        ttk.Scale(param_frame, from_=0.0, to=2.0, variable=self.saturation_var, orient=tk.HORIZONTAL).grid(row=8, column=1, sticky=(tk.W, tk.E), pady=2)
         
         # 分隔线
-        ttk.Separator(param_frame, orient='horizontal').grid(row=7, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=10)
+        ttk.Separator(param_frame, orient='horizontal').grid(row=9, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=10)
         
         # 底座参数
-        ttk.Label(param_frame, text="底座样式", font=('Arial', 10, 'bold')).grid(row=8, column=0, columnspan=2, sticky=tk.W, pady=5)
+        ttk.Label(param_frame, text="底座样式", font=('Arial', 10, 'bold')).grid(row=10, column=0, columnspan=2, sticky=tk.W, pady=5)
         
         # 底座类型
-        ttk.Label(param_frame, text="底座类型:").grid(row=9, column=0, sticky=tk.W, pady=2)
+        ttk.Label(param_frame, text="底座类型:").grid(row=11, column=0, sticky=tk.W, pady=2)
         self.base_style_var = tk.StringVar(value=self.config.get('model.base_style', 'circle'))
         base_combo = ttk.Combobox(param_frame, textvariable=self.base_style_var, values=['circle', 'square', 'rectangle', 'heart', 'star'], state='readonly')
-        base_combo.grid(row=9, column=1, sticky=(tk.W, tk.E), pady=2)
+        base_combo.grid(row=11, column=1, sticky=(tk.W, tk.E), pady=2)
         
         # 底座高度
-        ttk.Label(param_frame, text="底座高度:").grid(row=10, column=0, sticky=tk.W, pady=2)
+        ttk.Label(param_frame, text="底座高度:").grid(row=12, column=0, sticky=tk.W, pady=2)
         self.base_height_var = tk.DoubleVar(value=self.config.get('model.base_height', 0.2))
-        ttk.Scale(param_frame, from_=0.0, to=1.0, variable=self.base_height_var, orient=tk.HORIZONTAL).grid(row=10, column=1, sticky=(tk.W, tk.E), pady=2)
+        ttk.Scale(param_frame, from_=0.0, to=1.0, variable=self.base_height_var, orient=tk.HORIZONTAL).grid(row=12, column=1, sticky=(tk.W, tk.E), pady=2)
         
         # 分隔线
-        ttk.Separator(param_frame, orient='horizontal').grid(row=11, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=10)
+        ttk.Separator(param_frame, orient='horizontal').grid(row=13, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=10)
         
         # 应用参数按钮
-        ttk.Button(param_frame, text="应用参数", command=self.apply_parameters).grid(row=12, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=10)
-        ttk.Button(param_frame, text="重置默认", command=self.reset_parameters).grid(row=13, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=5)
+        ttk.Button(param_frame, text="应用参数", command=self.apply_parameters).grid(row=14, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=10)
+        ttk.Button(param_frame, text="重置默认", command=self.reset_parameters).grid(row=15, column=0, columnspan=2, sticky=(tk.W, tk.E), pady=5)
         
         # 配置列权重
         param_frame.columnconfigure(1, weight=1)
@@ -314,6 +324,8 @@ class Cartoon3DApp:
             # 获取参数
             smoothness = self.smoothness_var.get()
             size = self.size_var.get()
+            thickness = self.thickness_var.get()
+            edge_rounded = self.edge_rounded_var.get()
             base_style = self.base_style_var.get()
             base_height = self.base_height_var.get()
             
@@ -322,6 +334,8 @@ class Cartoon3DApp:
                 self.current_cartoon,
                 smoothness=smoothness,
                 size=size,
+                thickness=thickness,
+                edge_rounded=edge_rounded,
                 base_style=base_style,
                 base_height=base_height
             )
@@ -434,12 +448,16 @@ class Cartoon3DApp:
                         # 生成3D模型
                         smoothness = self.smoothness_var.get()
                         size = self.size_var.get()
+                        thickness = self.thickness_var.get()
+                        edge_rounded = self.edge_rounded_var.get()
                         base_style = self.base_style_var.get()
                         base_height = self.base_height_var.get()
                         model = self.model_generator.generate(
                             cartoon,
                             smoothness=smoothness,
                             size=size,
+                            thickness=thickness,
+                            edge_rounded=edge_rounded,
                             base_style=base_style,
                             base_height=base_height
                         )
@@ -478,6 +496,8 @@ class Cartoon3DApp:
             # 更新配置
             self.config.set('model.smoothness', self.smoothness_var.get())
             self.config.set('model.size', self.size_var.get())
+            self.config.set('model.thickness', self.thickness_var.get())
+            self.config.set('model.edge_rounded', self.edge_rounded_var.get())
             self.config.set('cartoon.color_style', self.color_style_var.get())
             self.config.set('cartoon.saturation', self.saturation_var.get())
             self.config.set('model.base_style', self.base_style_var.get())
@@ -503,6 +523,8 @@ class Cartoon3DApp:
         try:
             self.smoothness_var.set(0.5)
             self.size_var.set(1.0)
+            self.thickness_var.set(0.12)
+            self.edge_rounded_var.set(True)
             self.color_style_var.set('vibrant')
             self.saturation_var.set(1.0)
             self.base_style_var.set('circle')

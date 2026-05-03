@@ -208,7 +208,10 @@ class ReliefModelExtension(BaseModelExtension):
         tcoords[:, 0] = (points[:, 0] - min_x) / (max_x - min_x) if max_x != min_x else 0.5
         tcoords[:, 1] = (points[:, 1] - min_y) / (max_y - min_y) if max_y != min_y else 0.5
         
-        mesh.active_t_coords = tcoords
+        # 应用纹理坐标 (PyVista规范方式)
+        mesh.point_data['TCoords'] = tcoords
+        if hasattr(mesh, 'active_t_coords_name'):
+            mesh.active_t_coords_name = 'TCoords'
         
         return mesh
 
@@ -376,7 +379,11 @@ class ExtrusionModelExtension(BaseModelExtension):
         tcoords = np.zeros((len(points), 2))
         tcoords[:, 0] = (points[:, 0] + 0.5) / 1.0
         tcoords[:, 1] = (points[:, 1] + 0.5) / 1.0
-        plane.active_t_coords = tcoords
+        
+        # 应用纹理坐标 (PyVista规范方式)
+        plane.point_data['TCoords'] = tcoords
+        if hasattr(plane, 'active_t_coords_name'):
+            plane.active_t_coords_name = 'TCoords'
         
         return plane
         
@@ -400,7 +407,10 @@ class ExtrusionModelExtension(BaseModelExtension):
         tcoords[:, 0] = (points[:, 0] - min_x) / (max_x - min_x) if max_x != min_x else 0.5
         tcoords[:, 1] = (points[:, 1] - min_y) / (max_y - min_y) if max_y != min_y else 0.5
         
-        mesh.active_t_coords = tcoords
+        # 应用纹理坐标 (PyVista规范方式)
+        mesh.point_data['TCoords'] = tcoords
+        if hasattr(mesh, 'active_t_coords_name'):
+            mesh.active_t_coords_name = 'TCoords'
         
         return mesh
 
