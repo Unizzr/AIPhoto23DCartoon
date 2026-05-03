@@ -50,6 +50,8 @@ class Config:
             'model': {
                 'smoothness': 0.5,
                 'size': 1.0,
+                'thickness': 0.12,
+                'edge_rounded': True,
                 'base_style': 'circle',
                 'base_height': 0.2,
                 'texture_resolution': 512
